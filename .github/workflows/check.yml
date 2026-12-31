@@ -1,0 +1,89 @@
+name: ModelSwitch
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[test]"
+      - run: python -m pytest -q
+      - run: modelswitch --root examples/upgrade plan examples/upgrade/results.json
+      - run: modelswitch --root examples/upgrade pr examples/upgrade/results.json
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund && npm run build
+        working-directory: web
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - run: |
+          python tools/ui.py
+          python -m pip wheel . --no-deps -w dist
+          python -m pip install dist/*.whl playwright
+          python tools/offline.py
+          python -m playwright install --with-deps chromium
+          python tools/browser.py
+          (cd dist && sha256sum *.whl *.html > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: dist/
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build api
+      - run: docker compose run --rm worker modelswitch --root /project fetch
+      - run: docker compose up -d
+      - run: python3 tools/smoke.py
+      - run: docker compose restart api && python3 tools/smoke.py --persisted
+      - if: failure()
+        run: docker compose logs --tail 70
+      - if: always()
+        run: docker compose down --volumes
+  transformers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install ".[hf]"
+      - run: python tools/hf_smoke.py
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v1.0.0')
+    needs: [tests, package, compose, transformers]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: dist
+      - name: Publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create v1.0.0 dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ModelSwitch 1.0.0" --notes "Download ModelSwitch.html and open it in a browser to inspect two CPU evaluations. Install the Python wheel for live comparisons, migration patches and rollback. See the repository README for model setup and limitations."

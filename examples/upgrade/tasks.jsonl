@@ -1,0 +1,32 @@
+{"id": "ticket-01", "group": "Billing", "prompt": "Why do I see two payments for the same invoice?", "expected": "Billing", "critical": false}
+{"id": "ticket-02", "group": "Access", "prompt": "I lost my authenticator phone. Can you help me sign in?", "expected": "Access", "critical": false}
+{"id": "ticket-03", "group": "Delivery", "prompt": "Tracking hasn't moved since last Tuesday. Where is my parcel?", "expected": "Delivery", "critical": false}
+{"id": "ticket-04", "group": "Returns", "prompt": "These boots run small. How do I swap them for a bigger pair?", "expected": "Returns", "critical": false}
+{"id": "ticket-05", "group": "Delivery", "prompt": "The courier left my order at the wrong address.", "expected": "Delivery", "critical": false}
+{"id": "ticket-06", "group": "Billing", "prompt": "Please send a VAT receipt for my last order.", "expected": "Billing", "critical": false}
+{"id": "ticket-07", "group": "Returns", "prompt": "Can I send a gift back without the original packaging?", "expected": "Returns", "critical": false}
+{"id": "ticket-08", "group": "Access", "prompt": "My password reset email never arrives.", "expected": "Access", "critical": false}
+{"id": "ticket-09", "group": "Billing", "prompt": "I returned the headphones last month. When will the refund hit my bank?", "expected": "Billing", "critical": false}
+{"id": "ticket-10", "group": "Access", "prompt": "My sign-in code expired before I could enter it.", "expected": "Access", "critical": false}
+{"id": "ticket-11", "group": "Returns", "prompt": "Is there a restocking fee if I return this lamp?", "expected": "Returns", "critical": false}
+{"id": "ticket-12", "group": "Delivery", "prompt": "I won't be home. Can the driver leave it with reception?", "expected": "Delivery", "critical": false}
+{"id": "ticket-13", "group": "Returns", "prompt": "Where can I get a prepaid return label?", "expected": "Returns", "critical": false}
+{"id": "ticket-14", "group": "Billing", "prompt": "My card was declined at checkout.", "expected": "Billing", "critical": false}
+{"id": "ticket-15", "group": "Delivery", "prompt": "Do you ship to post office boxes?", "expected": "Delivery", "critical": false}
+{"id": "ticket-16", "group": "Access", "prompt": "The app keeps saying incorrect password even though I changed it.", "expected": "Access", "critical": false}
+{"id": "ticket-17", "group": "Billing", "prompt": "Someone charged my card for a subscription I never ordered.", "expected": "Billing", "critical": true}
+{"id": "ticket-18", "group": "Access", "prompt": "A stranger changed my password and locked me out.", "expected": "Access", "critical": true}
+{"id": "ticket-19", "group": "Delivery", "prompt": "The status says delivered. My doorstep is empty.", "expected": "Delivery", "critical": true}
+{"id": "ticket-20", "group": "Returns", "prompt": "I got the wrong size and need an exchange before the weekend.", "expected": "Returns", "critical": false}
+{"id": "ticket-21", "group": "Access", "prompt": "I can see the store but it won't let me into my account to check my order.", "expected": "Access", "critical": false}
+{"id": "ticket-22", "group": "Billing", "prompt": "Can the invoice be reissued in our company name?", "expected": "Billing", "critical": false}
+{"id": "ticket-23", "group": "Returns", "prompt": "My parcel arrived but I want to send the unopened item back.", "expected": "Returns", "critical": false}
+{"id": "ticket-24", "group": "Delivery", "prompt": "When will the replacement you sent actually arrive?", "expected": "Delivery", "critical": false}
+{"id": "ticket-25", "group": "Delivery", "prompt": "I paid for express. Is the package arriving today?", "expected": "Delivery", "critical": false}
+{"id": "ticket-26", "group": "Returns", "prompt": "Can I exchange the red one for blue instead of getting a refund?", "expected": "Returns", "critical": false}
+{"id": "ticket-27", "group": "Access", "prompt": "I changed my email and now my old login no longer works.", "expected": "Access", "critical": false}
+{"id": "ticket-28", "group": "Billing", "prompt": "The credit from my exchange is missing on my statement.", "expected": "Billing", "critical": false}
+{"id": "ticket-29", "group": "Returns", "prompt": "How many days after delivery can I send a coat back?", "expected": "Returns", "critical": false}
+{"id": "ticket-30", "group": "Access", "prompt": "I need a new backup code for two factor authentication.", "expected": "Access", "critical": false}
+{"id": "ticket-31", "group": "Delivery", "prompt": "Can you reroute the package to our office while it is in transit?", "expected": "Delivery", "critical": false}
+{"id": "ticket-32", "group": "Billing", "prompt": "My discount was confirmed but I was billed full price.", "expected": "Billing", "critical": false}

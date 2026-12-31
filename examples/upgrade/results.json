@@ -1,0 +1,1182 @@
+{
+  "format": 1,
+  "version": "1.0.0",
+  "id": "67dc4908511c4284a004f4dde620dfbe",
+  "started": "2026-12-31T09:11:08+00:00",
+  "platform": "Linux x86_64",
+  "manifest_sha256": "c968fd7c08b2d8410a8f166ea21af57c5fa9bba208365e90b370e0d6fae48d10",
+  "tasks_sha256": "b0a938b7da0d0cc884357d10f305ef04ef43b4e25446e6de48ab68f0bc4f3209",
+  "manifest": {
+    "active": "qwen-0-5b",
+    "profiles": [
+      {
+        "id": "qwen-1-5b",
+        "provider": "llama.cpp",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "url": null,
+        "key_env": null,
+        "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "cards": [
+          {
+            "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "license": "apache-2.0",
+            "bases": [
+              "Qwen/Qwen2.5-1.5B-Instruct"
+            ]
+          },
+          {
+            "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+            "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "apache-2.0",
+            "bases": [
+              "Qwen/Qwen2.5-1.5B"
+            ]
+          },
+          {
+            "repo": "Qwen/Qwen2.5-1.5B",
+            "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+            "license": "apache-2.0",
+            "bases": []
+          }
+        ],
+        "rates": null
+      },
+      {
+        "id": "qwen-0-5b",
+        "provider": "llama.cpp",
+        "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "url": null,
+        "key_env": null,
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "cards": [
+          {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+            "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+            "license": "apache-2.0",
+            "bases": [
+              "Qwen/Qwen2.5-0.5B-Instruct"
+            ]
+          },
+          {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+            "license": "apache-2.0",
+            "bases": [
+              "Qwen/Qwen2.5-0.5B"
+            ]
+          },
+          {
+            "repo": "Qwen/Qwen2.5-0.5B",
+            "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+            "license": "apache-2.0",
+            "bases": []
+          }
+        ],
+        "rates": null
+      },
+      {
+        "id": "smol-360m",
+        "provider": "llama.cpp",
+        "model": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+        "url": null,
+        "key_env": null,
+        "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+        "cards": [
+          {
+            "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+            "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+            "license": "apache-2.0",
+            "bases": [
+              "HuggingFaceTB/SmolLM2-360M-Instruct"
+            ]
+          },
+          {
+            "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+            "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+            "license": "apache-2.0",
+            "bases": [
+              "HuggingFaceTB/SmolLM2-360M"
+            ]
+          },
+          {
+            "repo": "HuggingFaceTB/SmolLM2-360M",
+            "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+            "license": "apache-2.0",
+            "bases": []
+          }
+        ],
+        "rates": null
+      }
+    ],
+    "policy": {
+      "max_loss_pp": 5.0,
+      "max_regressions": 2,
+      "max_p95_ms": null,
+      "memory_mib": null,
+      "max_monthly_usd": null,
+      "monthly_requests": 100000,
+      "objective": "accuracy",
+      "allowed_licenses": [
+        "apache-2.0",
+        "mit"
+      ],
+      "block_critical": true
+    },
+    "system": "Route each customer message to one queue. Billing: charges, invoices and refunds. Access: sign-in, account recovery and authentication. Delivery: shipping, tracking and lost packages. Returns: returning or exchanging items. Reply with only the queue name.",
+    "labels": [
+      "Billing",
+      "Access",
+      "Delivery",
+      "Returns"
+    ],
+    "max_tokens": 12
+  },
+  "tasks": [
+    {
+      "id": "ticket-01",
+      "prompt": "Why do I see two payments for the same invoice?",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-02",
+      "prompt": "I lost my authenticator phone. Can you help me sign in?",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-03",
+      "prompt": "Tracking hasn't moved since last Tuesday. Where is my parcel?",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-04",
+      "prompt": "These boots run small. How do I swap them for a bigger pair?",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-05",
+      "prompt": "The courier left my order at the wrong address.",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-06",
+      "prompt": "Please send a VAT receipt for my last order.",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-07",
+      "prompt": "Can I send a gift back without the original packaging?",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-08",
+      "prompt": "My password reset email never arrives.",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-09",
+      "prompt": "I returned the headphones last month. When will the refund hit my bank?",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-10",
+      "prompt": "My sign-in code expired before I could enter it.",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-11",
+      "prompt": "Is there a restocking fee if I return this lamp?",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-12",
+      "prompt": "I won't be home. Can the driver leave it with reception?",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-13",
+      "prompt": "Where can I get a prepaid return label?",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-14",
+      "prompt": "My card was declined at checkout.",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-15",
+      "prompt": "Do you ship to post office boxes?",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-16",
+      "prompt": "The app keeps saying incorrect password even though I changed it.",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-17",
+      "prompt": "Someone charged my card for a subscription I never ordered.",
+      "expected": "Billing",
+      "critical": true,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-18",
+      "prompt": "A stranger changed my password and locked me out.",
+      "expected": "Access",
+      "critical": true,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-19",
+      "prompt": "The status says delivered. My doorstep is empty.",
+      "expected": "Delivery",
+      "critical": true,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-20",
+      "prompt": "I got the wrong size and need an exchange before the weekend.",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-21",
+      "prompt": "I can see the store but it won't let me into my account to check my order.",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-22",
+      "prompt": "Can the invoice be reissued in our company name?",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-23",
+      "prompt": "My parcel arrived but I want to send the unopened item back.",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-24",
+      "prompt": "When will the replacement you sent actually arrive?",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-25",
+      "prompt": "I paid for express. Is the package arriving today?",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-26",
+      "prompt": "Can I exchange the red one for blue instead of getting a refund?",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-27",
+      "prompt": "I changed my email and now my old login no longer works.",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-28",
+      "prompt": "The credit from my exchange is missing on my statement.",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    },
+    {
+      "id": "ticket-29",
+      "prompt": "How many days after delivery can I send a coat back?",
+      "expected": "Returns",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Returns"
+    },
+    {
+      "id": "ticket-30",
+      "prompt": "I need a new backup code for two factor authentication.",
+      "expected": "Access",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Access"
+    },
+    {
+      "id": "ticket-31",
+      "prompt": "Can you reroute the package to our office while it is in transit?",
+      "expected": "Delivery",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Delivery"
+    },
+    {
+      "id": "ticket-32",
+      "prompt": "My discount was confirmed but I was billed full price.",
+      "expected": "Billing",
+      "critical": false,
+      "matcher": "exact",
+      "group": "Billing"
+    }
+  ],
+  "runs": [
+    {
+      "id": "qwen-1-5b",
+      "memory_mib": 1852.84,
+      "rows": [
+        {
+          "task": "ticket-01",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 326.584,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-02",
+          "answer": "Access",
+          "correct": true,
+          "ms": 343.832,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-03",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 501.191,
+          "input": 75,
+          "output": 2
+        },
+        {
+          "task": "ticket-04",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 357.189,
+          "input": 77,
+          "output": 2
+        },
+        {
+          "task": "ticket-05",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 368.702,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-06",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 881.748,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-07",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 486.541,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-08",
+          "answer": "Access",
+          "correct": true,
+          "ms": 394.63,
+          "input": 69,
+          "output": 2
+        },
+        {
+          "task": "ticket-09",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 480.391,
+          "input": 77,
+          "output": 2
+        },
+        {
+          "task": "ticket-10",
+          "answer": "Access",
+          "correct": true,
+          "ms": 355.299,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-11",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 430.952,
+          "input": 74,
+          "output": 2
+        },
+        {
+          "task": "ticket-12",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 477.644,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-13",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 378.927,
+          "input": 71,
+          "output": 2
+        },
+        {
+          "task": "ticket-14",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 306.166,
+          "input": 69,
+          "output": 2
+        },
+        {
+          "task": "ticket-15",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 335.532,
+          "input": 70,
+          "output": 2
+        },
+        {
+          "task": "ticket-16",
+          "answer": "Access",
+          "correct": true,
+          "ms": 345.545,
+          "input": 74,
+          "output": 2
+        },
+        {
+          "task": "ticket-17",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 294.835,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-18",
+          "answer": "Access",
+          "correct": true,
+          "ms": 329.749,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-19",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 317.133,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-20",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 293.453,
+          "input": 75,
+          "output": 2
+        },
+        {
+          "task": "ticket-21",
+          "answer": "Access",
+          "correct": true,
+          "ms": 360.44,
+          "input": 81,
+          "output": 2
+        },
+        {
+          "task": "ticket-22",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 251.608,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-23",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 354.85,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-24",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 309.769,
+          "input": 71,
+          "output": 2
+        },
+        {
+          "task": "ticket-25",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 238.697,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-26",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 302.356,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-27",
+          "answer": "Access",
+          "correct": true,
+          "ms": 293.295,
+          "input": 75,
+          "output": 2
+        },
+        {
+          "task": "ticket-28",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 250.937,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-29",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 271.397,
+          "input": 74,
+          "output": 2
+        },
+        {
+          "task": "ticket-30",
+          "answer": "Access",
+          "correct": true,
+          "ms": 269.614,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-31",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 317.33,
+          "input": 77,
+          "output": 2
+        },
+        {
+          "task": "ticket-32",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 251.918,
+          "input": 73,
+          "output": 2
+        }
+      ]
+    },
+    {
+      "id": "qwen-0-5b",
+      "memory_mib": 642.44,
+      "rows": [
+        {
+          "task": "ticket-01",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 133.689,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-02",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 142.783,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-03",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 130.367,
+          "input": 75,
+          "output": 2
+        },
+        {
+          "task": "ticket-04",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 141.672,
+          "input": 77,
+          "output": 2
+        },
+        {
+          "task": "ticket-05",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 227.422,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-06",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 245.541,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-07",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 149.543,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-08",
+          "answer": "Access",
+          "correct": true,
+          "ms": 121.915,
+          "input": 69,
+          "output": 2
+        },
+        {
+          "task": "ticket-09",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 170.436,
+          "input": 77,
+          "output": 2
+        },
+        {
+          "task": "ticket-10",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 163.929,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-11",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 161.121,
+          "input": 74,
+          "output": 2
+        },
+        {
+          "task": "ticket-12",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 158.489,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-13",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 116.219,
+          "input": 71,
+          "output": 2
+        },
+        {
+          "task": "ticket-14",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 166.24,
+          "input": 69,
+          "output": 2
+        },
+        {
+          "task": "ticket-15",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 208.171,
+          "input": 70,
+          "output": 2
+        },
+        {
+          "task": "ticket-16",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 162.511,
+          "input": 74,
+          "output": 2
+        },
+        {
+          "task": "ticket-17",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 194.199,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-18",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 298.542,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-19",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 203.406,
+          "input": 72,
+          "output": 2
+        },
+        {
+          "task": "ticket-20",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 181.761,
+          "input": 75,
+          "output": 2
+        },
+        {
+          "task": "ticket-21",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 331.421,
+          "input": 81,
+          "output": 2
+        },
+        {
+          "task": "ticket-22",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 145.465,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-23",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 148.486,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-24",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 171.617,
+          "input": 71,
+          "output": 2
+        },
+        {
+          "task": "ticket-25",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 280.166,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-26",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 276.32,
+          "input": 76,
+          "output": 2
+        },
+        {
+          "task": "ticket-27",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 274.234,
+          "input": 75,
+          "output": 2
+        },
+        {
+          "task": "ticket-28",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 158.855,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-29",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 217.311,
+          "input": 74,
+          "output": 2
+        },
+        {
+          "task": "ticket-30",
+          "answer": "Access",
+          "correct": true,
+          "ms": 174.693,
+          "input": 73,
+          "output": 2
+        },
+        {
+          "task": "ticket-31",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 244.32,
+          "input": 77,
+          "output": 2
+        },
+        {
+          "task": "ticket-32",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 165.169,
+          "input": 73,
+          "output": 2
+        }
+      ]
+    },
+    {
+      "id": "smol-360m",
+      "memory_mib": 494.15,
+      "rows": [
+        {
+          "task": "ticket-01",
+          "answer": "Access",
+          "correct": false,
+          "ms": 262.411,
+          "input": 80,
+          "output": 5
+        },
+        {
+          "task": "ticket-02",
+          "answer": "Access",
+          "correct": true,
+          "ms": 258.62,
+          "input": 83,
+          "output": 4
+        },
+        {
+          "task": "ticket-03",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 226.001,
+          "input": 83,
+          "output": 3
+        },
+        {
+          "task": "ticket-04",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 204.833,
+          "input": 84,
+          "output": 3
+        },
+        {
+          "task": "ticket-05",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 164.275,
+          "input": 80,
+          "output": 3
+        },
+        {
+          "task": "ticket-06",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 179.095,
+          "input": 79,
+          "output": 3
+        },
+        {
+          "task": "ticket-07",
+          "answer": "Access",
+          "correct": false,
+          "ms": 241.645,
+          "input": 80,
+          "output": 5
+        },
+        {
+          "task": "ticket-08",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 163.002,
+          "input": 76,
+          "output": 3
+        },
+        {
+          "task": "ticket-09",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 185.975,
+          "input": 84,
+          "output": 3
+        },
+        {
+          "task": "ticket-10",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 193.642,
+          "input": 81,
+          "output": 3
+        },
+        {
+          "task": "ticket-11",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 205.997,
+          "input": 81,
+          "output": 3
+        },
+        {
+          "task": "ticket-12",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 221.489,
+          "input": 83,
+          "output": 4
+        },
+        {
+          "task": "ticket-13",
+          "answer": "Access",
+          "correct": false,
+          "ms": 215.916,
+          "input": 79,
+          "output": 4
+        },
+        {
+          "task": "ticket-14",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 156.586,
+          "input": 76,
+          "output": 3
+        },
+        {
+          "task": "ticket-15",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 181.992,
+          "input": 77,
+          "output": 3
+        },
+        {
+          "task": "ticket-16",
+          "answer": "Access",
+          "correct": true,
+          "ms": 251.516,
+          "input": 81,
+          "output": 5
+        },
+        {
+          "task": "ticket-17",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 186.92,
+          "input": 81,
+          "output": 3
+        },
+        {
+          "task": "ticket-18",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 224.377,
+          "input": 79,
+          "output": 3
+        },
+        {
+          "task": "ticket-19",
+          "answer": "Delivery",
+          "correct": true,
+          "ms": 142.498,
+          "input": 79,
+          "output": 2
+        },
+        {
+          "task": "ticket-20",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 240.531,
+          "input": 82,
+          "output": 4
+        },
+        {
+          "task": "ticket-21",
+          "answer": "Access",
+          "correct": true,
+          "ms": 171.172,
+          "input": 88,
+          "output": 2
+        },
+        {
+          "task": "ticket-22",
+          "answer": "Access",
+          "correct": false,
+          "ms": 282.63,
+          "input": 81,
+          "output": 5
+        },
+        {
+          "task": "ticket-23",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 201.959,
+          "input": 83,
+          "output": 3
+        },
+        {
+          "task": "ticket-24",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 301.437,
+          "input": 78,
+          "output": 4
+        },
+        {
+          "task": "ticket-25",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 240.905,
+          "input": 80,
+          "output": 4
+        },
+        {
+          "task": "ticket-26",
+          "answer": "Returns",
+          "correct": true,
+          "ms": 247.18,
+          "input": 83,
+          "output": 4
+        },
+        {
+          "task": "ticket-27",
+          "answer": "Returns",
+          "correct": false,
+          "ms": 302.377,
+          "input": 82,
+          "output": 4
+        },
+        {
+          "task": "ticket-28",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 200.817,
+          "input": 80,
+          "output": 3
+        },
+        {
+          "task": "ticket-29",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 186.05,
+          "input": 81,
+          "output": 3
+        },
+        {
+          "task": "ticket-30",
+          "answer": "Access",
+          "correct": true,
+          "ms": 271.173,
+          "input": 80,
+          "output": 5
+        },
+        {
+          "task": "ticket-31",
+          "answer": "Billing",
+          "correct": false,
+          "ms": 221.14,
+          "input": 84,
+          "output": 3
+        },
+        {
+          "task": "ticket-32",
+          "answer": "Billing",
+          "correct": true,
+          "ms": 209.724,
+          "input": 81,
+          "output": 3
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-31T09:11:42+00:00"
+}

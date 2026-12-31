@@ -16,3 +16,6 @@ out/
 *.gguf
 *.db*
 .modelswitch/
+modelswitch/ui/
+web/next-env.d.ts
+weights/

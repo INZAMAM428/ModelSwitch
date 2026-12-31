@@ -1,0 +1,113 @@
+{
+  "active": "qwen-1-5b",
+  "profiles": [
+    {
+      "id": "qwen-1-5b",
+      "provider": "llama.cpp",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "cards": [
+        {
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+          "license": "apache-2.0",
+          "bases": [
+            "Qwen/Qwen2.5-1.5B-Instruct"
+          ]
+        },
+        {
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "license": "apache-2.0",
+          "bases": [
+            "Qwen/Qwen2.5-1.5B"
+          ]
+        },
+        {
+          "repo": "Qwen/Qwen2.5-1.5B",
+          "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+          "license": "apache-2.0",
+          "bases": []
+        }
+      ]
+    },
+    {
+      "id": "qwen-0-5b",
+      "provider": "llama.cpp",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "cards": [
+        {
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+          "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+          "license": "apache-2.0",
+          "bases": [
+            "Qwen/Qwen2.5-0.5B-Instruct"
+          ]
+        },
+        {
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "license": "apache-2.0",
+          "bases": [
+            "Qwen/Qwen2.5-0.5B"
+          ]
+        },
+        {
+          "repo": "Qwen/Qwen2.5-0.5B",
+          "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+          "license": "apache-2.0",
+          "bases": []
+        }
+      ]
+    },
+    {
+      "id": "smol-360m",
+      "provider": "llama.cpp",
+      "model": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+      "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+      "cards": [
+        {
+          "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+          "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+          "license": "apache-2.0",
+          "bases": [
+            "HuggingFaceTB/SmolLM2-360M-Instruct"
+          ]
+        },
+        {
+          "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+          "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+          "license": "apache-2.0",
+          "bases": [
+            "HuggingFaceTB/SmolLM2-360M"
+          ]
+        },
+        {
+          "repo": "HuggingFaceTB/SmolLM2-360M",
+          "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+          "license": "apache-2.0",
+          "bases": []
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "max_loss_pp": 5,
+    "max_regressions": 2,
+    "objective": "p95_ms",
+    "block_critical": true,
+    "allowed_licenses": [
+      "apache-2.0",
+      "mit"
+    ]
+  },
+  "system": "Route each customer message to one queue. Billing: charges, invoices and refunds. Access: sign-in, account recovery and authentication. Delivery: shipping, tracking and lost packages. Returns: returning or exchanging items. Reply with only the queue name.",
+  "labels": [
+    "Billing",
+    "Access",
+    "Delivery",
+    "Returns"
+  ],
+  "max_tokens": 12
+}
